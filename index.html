@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation Q&A - ZPHS Chincholi B</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header & Footer */
+        header {
+            text-align: center;
+            border-bottom: 4px solid #28a745;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 15px;
+            background: #333;
+            color: white;
+            border-top: 4px solid #FFC107;
+        }
+        .footer-name {
+            color: #FFC107;
+            font-weight: bold;
+            font-size: 18px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Language Button */
+        .btn-box { text-align: right; margin-bottom: 15px; }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background-color: #0056b3; }
+
+        /* Questions (Red Strong) */
+        .q-box {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            background: #fff;
+        }
+        .question {
+            color: red;
+            font-weight: 900; /* Strong */
+            font-size: 18px;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+        .question:hover { background-color: #ffe6e6; }
+        
+        /* Answers (Blue Strong) */
+        .answer {
+            display: none; /* Hidden by default */
+            padding: 15px;
+            background-color: #e6f2ff;
+            border-top: 1px solid #ccc;
+        }
+        .ans-text {
+            color: blue;
+            font-weight: 800; /* Strong */
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* Diagrams Placeholder */
+        .diagram {
+            width: 100%;
+            height: 150px;
+            background: #eee;
+            border: 2px dashed #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Language Logic */
+        .te { display: none; }
+        body.show-telugu .en { display: none !important; }
+        body.show-telugu .te { display: block !important; }
+
+        /* List Styles */
+        ul { padding-left: 20px; margin: 5px 0; color: #333; font-weight: normal; }
+        li { margin-bottom: 5px; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="btn-box">
+        <button onclick="toggleLang()" id="langBtn">Switch to Telugu</button>
+    </div>
+
+    <header>
+        <h1>
+            <span class="en">Transportation - Practice Questions</span>
+            <span class="te">ప్రసరణ వ్యవస్థ - అభ్యాస ప్రశ్నలు</span>
+        </h1>
+    </header>
+
+    <h3 class="en" style="background:#eee; padding:10px;">I. Very Short Answer Questions</h3>
+    <h3 class="te" style="background:#eee; padding:10px;">I. అతి లఘు సమాధాన ప్రశ్నలు</h3>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">1. What would happen if valves of heart are not function properly?</span>
+            <span class="te">1. గుండెలోని కవాటాలు (Valves) సరిగా పనిచేయకపోతే ఏమవుతుంది?</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Blood flows backward (regurgitation) leading to mixing of oxygenated and deoxygenated blood. The efficiency of heart decreases.</span>
+                <span class="te">రక్తం వెనక్కి ప్రవహిస్తుంది. దీనివల్ల మంచి రక్తం మరియు చెడు రక్తం కలిసిపోతాయి. గుండె పనితీరు తగ్గుతుంది.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">2. Write about Hypertension.</span>
+            <span class="te">2. అధిక రక్తపోటు (Hypertension) గురించి రాయండి.</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Hypertension is high blood pressure. If B.P is more than 120/80 (e.g., 140/90), it is called Hypertension. It may lead to heart attack.</span>
+                <span class="te">రక్తపోటు సాధారణం (120/80) కంటే ఎక్కువగా ఉండడాన్ని హైపర్ టెన్షన్ అంటారు. ఇది గుండెపోటుకు దారితీయవచ్చు.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">3. Which factors help the plants to absorb water?</span>
+            <span class="te">3. మొక్కలు నీటిని శోషించుకోవడానికి తోడ్పడే కారకాలు ఏవి?</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">1. Root Pressure<br>2. Transpiration Pull<br>3. Osmosis</span>
+                <span class="te">1. వేరు పీడనం<br>2. భాష్పోత్సేక లాగుడు<br>3. ద్రవాభిసరణ (Osmosis)</span>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="en" style="background:#eee; padding:10px;">II. Short Answer Questions</h3>
+    <h3 class="te" style="background:#eee; padding:10px;">II. లఘు సమాధాన ప్రశ్నలు</h3>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">1. Explain the process of blood coagulation.</span>
+            <span class="te">1. రక్తం గడ్డకట్టే విధానాన్ని వివరించండి.</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Platelets release Thrombokinase -> Prothrombin converts to Thrombin -> Fibrinogen converts to Fibrin -> Fibrin fibers trap blood cells to form a clot.</span>
+                <span class="te">రక్తఫలకికలు థ్రాంబోకైనేజ్ ను విడుదల చేస్తాయి -> ఇది ప్రోథ్రాంబిన్ ను థ్రాంబిన్ గా మారుస్తుంది -> థ్రాంబిన్ ఫైబ్రిన్ోజన్ ను ఫైబ్రిన్ గా మారుస్తుంది -> ఫైబ్రిన్ పోగులు రక్తాన్ని గడ్డకట్టిస్తాయి.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">2. Differences between Single and Double circulation.</span>
+            <span class="te">2. ఏక వలయ మరియు ద్వి వలయ ప్రసరణ మధ్య భేదాలు.</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Single: Blood flows through heart once (e.g., Fish).<br>Double: Blood flows through heart twice (e.g., Man).</span>
+                <span class="te">ఏక వలయ: రక్తం గుండె ద్వారా ఒక్కసారి మాత్రమే ప్రవహిస్తుంది (ఉదా: చేప).<br>ద్వి వలయ: రక్తం గుండె ద్వారా రెండుసార్లు ప్రవహిస్తుంది (ఉదా: మానవుడు).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">3. Describe the valves of the heart.</span>
+            <span class="te">3. గుండెలోని కవాటాలను (Valves) వివరించండి.</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">1. Tricuspid Valve (Right side)<br>2. Bicuspid/Mitral Valve (Left side)<br>3. Pulmonary Valves<br>4. Systemic Valves (Aorta)</span>
+                <span class="te">1. అగ్రత్రయ కవాటం (కుడి వైపు)<br>2. అగ్రద్వయ/మిట్రల్ కవాటం (ఎడమ వైపు)<br>3. పుపుస కవాటాలు<br>4. మహాధమని కవాటాలు</span>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="en" style="background:#eee; padding:10px;">III. Essay Type Questions</h3>
+    <h3 class="te" style="background:#eee; padding:10px;">III. వ్యాసరూప ప్రశ్నలు</h3>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">1. Draw diagram of heart and write about blood vessels.</span>
+            <span class="te">1. గుండె పటం గీసి, రక్తనాళాల గురించి రాయండి.</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <div class="diagram">[ Diagram: Human Heart ]</div>
+                <span class="en">Arteries carry blood away from heart (Aorta, Pulmonary Artery). Veins bring blood to heart (Vena Cava, Pulmonary Vein).</span>
+                <span class="te">ధమనులు గుండె నుండి రక్తాన్ని తీసుకుపోతాయి (మహాధమని). సిరలు గుండెకు రక్తాన్ని తెస్తాయి (మహాసిరలు).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">2. Structure of Arteries, Veins and Capillaries.</span>
+            <span class="te">2. ధమనులు, సిరలు మరియు రక్తకేశనాళికల నిర్మాణం.</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Arteries: Thick walls, No valves.<br>Veins: Thin walls, Have valves.<br>Capillaries: Very thin (single cell), exchange of materials.</span>
+                <span class="te">ధమనులు: మందమైన గోడలు, కవాటాలు ఉండవు.<br>సిరలు: పలుచని గోడలు, కవాటాలు ఉంటాయి.<br>రక్తకేశనాళికలు: చాలా పలుచగా ఉండి పదార్థాల మార్పిడి చేస్తాయి.</span>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="en" style="background:#eee; padding:10px;">IV. Multiple Choice Questions</h3>
+    <h3 class="te" style="background:#eee; padding:10px;">IV. బహుళ ఐచ్ఛిక ప్రశ్నలు</h3>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">1. Identify the right sequence:</span>
+            <span class="te">1. రక్త ప్రవాహం యొక్క సరైన క్రమాన్ని గుర్తించండి:</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Answer: C) Lungs -> Pulmonary vein -> left atrium -> left ventricle</span>
+                <span class="te">జవాబు: C) ఊపిరితిత్తులు -> పుపుస సిర -> ఎడమ కర్ణిక -> ఎడమ జఠరిక</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">2. Identify the correct sentences:</span>
+            <span class="te">2. సరైన వాక్యాలను గుర్తించండి:</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <ul>
+                    <li class="en">i) Veins carry blood from body to heart (Correct)</li>
+                    <li class="en">ii) Arteries are not strong (Incorrect)</li>
+                    <li class="en">iii) Pulmonary artery carries lungs to heart (Incorrect)</li>
+                </ul>
+                <span class="en">Answer: Only Statement (i) is factually correct.</span>
+                <span class="te">జవాబు: వాక్యం (i) మాత్రమే సరైనది. (ధమనులు బలంగా ఉంటాయి, పుపుస ధమని గుండె నుండి ఊపిరితిత్తులకు వెళ్తుంది).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">3. Reason for sounds in heart beat?</span>
+            <span class="te">3. గుండె చప్పుడుకు కారణం?</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Answer: A) Closing of valves</span>
+                <span class="te">జవాబు: A) కవాటాలు మూసుకోవడం</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">4. Which is considered for examining Blood Pressure?</span>
+            <span class="te">4. B.P ని పరీక్షించడానికి దేనిని తీసుకుంటారు?</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Answer: B) Artery pressure</span>
+                <span class="te">జవాబు: B) ధమని పీడనం</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">5. Identify the wrong sentence:</span>
+            <span class="te">5. సరికాని వాక్యాన్ని గుర్తించండి:</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Answer: D) Osmotic pressure helps phloem... (Usually considered less accurate in this context). Statements A, B, C are definitely correct.</span>
+                <span class="te">జవాబు: D) సరికానిది. (మిగతా మూడు A, B, C ఖచ్చితంగా సరైనవి).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">6. Identify the right pair:</span>
+            <span class="te">6. సరైన జతను గుర్తించండి:</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Answer: C) Stomata - Transpiration</span>
+                <span class="te">జవాబు: C) పత్ర రంధ్రాలు - భాష్పోత్సేకం</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="q-box">
+        <div class="question" onclick="toggleAns(this)">
+            <span class="en">7. Device used to measure B.P?</span>
+            <span class="te">7. B.P ని కొలిచే పరికరం?</span>
+            <span>+</span>
+        </div>
+        <div class="answer">
+            <div class="ans-text">
+                <span class="en">Answer: A) Sphygmomanometer</span>
+                <span class="te">జవాబు: A) స్పిగ్మోమనోమీటర్</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <span class="footer-name">A MUNINDER RAJU</span>
+    <span>GHM, ZPHS CHINCHOLI B, Nirmal Dist</span>
+</footer>
+
+<script>
+    function toggleAns(el) {
+        var ans = el.nextElementSibling;
+        if (ans.style.display === "block") {
+            ans.style.display = "none";
+            el.querySelector('span:last-child').innerHTML = "+";
+        } else {
+            ans.style.display = "block";
+            el.querySelector('span:last-child').innerHTML = "-";
+        }
+    }
+
+    function toggleLang() {
+        var body = document.body;
+        var btn = document.getElementById("langBtn");
+        
+        body.classList.toggle("show-telugu");
+
+        if (body.classList.contains("show-telugu")) {
+            btn.innerHTML = "Switch to English";
+        } else {
+            btn.innerHTML = "Switch to Telugu";
+        }
+    }
+</script>
+
+</body>
+</html>
